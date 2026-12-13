@@ -1,6 +1,8 @@
+import { Link, useNavigate } from 'react-router'
 import styles from './HomePage.module.css'
 
 function HomePage() {
+  const navigate = useNavigate()
   return (
     <main className={styles.page}>
       <section className={styles.hero}>
@@ -19,8 +21,10 @@ function HomePage() {
           </p>
 
           <div className={styles.buttons}>
-            <button>SHOP NOW →</button>
-            <a href="#">Explore new arrivals</a>
+            <button type="button" onClick={() => navigate('/shop')}>
+              SHOP NOW →
+            </button>
+            <Link to="/shop">Explore new arrivals</Link>
           </div>
         </div>
 

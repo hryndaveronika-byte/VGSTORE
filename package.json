@@ -4,7 +4,7 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
+    "dev": "node server/dev.js",
     "build": "vite build",
     "lint": "eslint .",
     "preview": "vite preview",
@@ -12,7 +12,10 @@
     "dev:api": "node --watch server/index.js",
     "start:api": "node server/index.js",
     "test:component": "cypress run --component --browser chrome",
-    "test:component:open": "cypress open --component"
+    "test:component:open": "cypress open --component",
+    "test:e2e": "cypress run --e2e --browser chrome",
+    "test:e2e:open": "cypress open --e2e",
+    "dev:frontend": "vite"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

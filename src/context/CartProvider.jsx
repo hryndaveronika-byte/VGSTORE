@@ -33,9 +33,12 @@ export function CartProvider({ children }) {
   }
 
   const removeFromCart = (productTitle) => {
-    setCart((currentCart) =>
-      currentCart.filter((product) => product.title !== productTitle),
-    )
+    setCart((currentCart) => {
+      const index = currentCart.findIndex(
+        (product) => product.title === productTitle,
+      )
+      return index < 0 ? currentCart : currentCart.filter((_, i) => i !== index)
+    })
   }
 
   const totalPrice = cart.reduce(

@@ -11,7 +11,6 @@ import { products } from './products.js'
 const app = express()
 const PORT = 3001
 
-// This configuration is for local laboratory development.
 if (process.env.NODE_ENV === 'production') {
   throw new Error(
     'Configure HTTPS and a persistent session store before production use',
@@ -21,7 +20,6 @@ if (process.env.NODE_ENV === 'production') {
 const userFile = new URL('./data/user.json', import.meta.url)
 const user = JSON.parse(await readFile(userFile, 'utf8'))
 
-// Used to check nonexistent users without skipping password comparison.
 const dummyHash = await bcrypt.hash(randomBytes(32).toString('hex'), 12)
 
 app.disable('x-powered-by')
@@ -43,7 +41,6 @@ app.use(
   }),
 )
 
-// Protect authentication POST requests from other websites.
 app.use('/api/auth', (req, res, next) => {
   res.set('Cache-Control', 'no-store')
 
@@ -130,7 +127,6 @@ app.post('/api/auth/login', loginLimiter, async (req, res, next) => {
       })
     }
 
-    // Create a new session ID after successful login.
     req.session.regenerate((error) => {
       if (error) return next(error)
 

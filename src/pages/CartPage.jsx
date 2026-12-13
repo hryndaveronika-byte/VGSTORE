@@ -19,8 +19,8 @@ function CartPage() {
             <p>Add some beauty favorites to your shopping bag.</p>
           </div>
         ) : (
-          cart.map((product) => (
-            <div className={styles.item} key={product.title}>
+          cart.map((product, index) => (
+            <div className={styles.item} key={`${product.title}-${index}`}>
               <img src={product.image} alt={product.title} />
 
               <div className={styles.itemInfo}>

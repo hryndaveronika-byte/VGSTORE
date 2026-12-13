@@ -5,11 +5,9 @@ export function useAuth() {
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState(null)
 
-  // Відновлення авторизації після оновлення сторінки
   useEffect(() => {
     const controller = new AbortController()
 
-    // Видаляємо старі дані авторизації через DummyJSON
     localStorage.removeItem('user')
 
     async function checkSession() {

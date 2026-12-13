@@ -1,0 +1,28 @@
+{
+  "products": [
+    {
+      "id": 1,
+      "image": "/images/cerave.jpg.jpg",
+      "brand": "CERAVE",
+      "title": "Hydrating Cleanser",
+      "price": 14.99,
+      "description": "Gentle face wash for normal to dry skin"
+    },
+    {
+      "id": 2,
+      "image": "/images/ordinary.jpg.jpg",
+      "brand": "THE ORDINARY",
+      "title": "Niacinamide Serum",
+      "price": 9.9,
+      "description": "Clarifying serum for visible pores"
+    },
+    {
+      "id": 3,
+      "image": "/images/rarebeauty.jpg.jpg",
+      "brand": "RARE BEAUTY",
+      "title": "Soft Pinch Blush",
+      "price": 25,
+      "description": "Weightless long-lasting liquid blush"
+    }
+  ]
+}
